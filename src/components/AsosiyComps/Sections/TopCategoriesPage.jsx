@@ -33,12 +33,12 @@ function TopCategoriesPage() {
   }, []);
 
   return (
-    <div className="mx-auto container  mt-5">
-      <h2 className=" font-bold text-[20px] leading-[26px] my-8 uppercase text-black">
+    <div className="mx-auto container mt-5 px-4 sm:px-6 lg:px-10">
+      <h2 className="font-bold text-[20px] leading-[26px] my-8 uppercase text-black text-center sm:text-left">
         топ-категории
       </h2>
 
-      <div className=" grid grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
         {product.length > 0 ? (
           product.map((item, index) => {
             const bgColor = colors[index % colors.length];
@@ -52,10 +52,10 @@ function TopCategoriesPage() {
               <div
                 key={item.id}
                 style={{ backgroundColor: bgColor, color: textColor }}
-                className="flex flex-col items-center text-center py-[25px] px-[5px] rounded w-full h-[229px] hover:shadow-lg cursor-pointer"
+                className="flex flex-col items-center text-center py-[25px] px-[5px] rounded w-full h-[229px] hover:shadow-lg cursor-pointer transition-transform transform hover:scale-105"
               >
                 <img
-                  className="w-[100px] h-auto object-contain transition-all duration-300 transform hover:scale-120"
+                  className="w-[100px] h-auto object-contain transition-all duration-300 transform hover:scale-110"
                   src={item.image}
                   alt={item.name}
                 />
@@ -67,10 +67,10 @@ function TopCategoriesPage() {
                   {item.name}
                 </h2>
                 <button
-                  className={`mt-auto px-3 py-1 rounded border cursor-pointer ${
+                  className={`mt-auto px-3 py-1 rounded border cursor-pointer transition ${
                     isLight
-                      ? "border-black text-black"
-                      : "border-white text-white"
+                      ? "border-black text-black hover:bg-black hover:text-white"
+                      : "border-white text-white hover:bg-white hover:text-black"
                   }`}
                 >
                   Смотреть
@@ -79,7 +79,7 @@ function TopCategoriesPage() {
             );
           })
         ) : (
-          <p className="text-gray-500 text-center w-full">Yuklanmoqda...</p>
+          <p className="text-gray-500 text-center w-full py-6">Yuklanmoqda...</p>
         )}
       </div>
     </div>
