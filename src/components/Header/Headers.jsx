@@ -120,7 +120,7 @@ function Headers() {
                 (
                   <Link
                     to="/part"
-                    className="hover:text-red-500 hidden xl:block "
+                    className="hover:text-red-500 hidden  "
                   >
                     Стать партнёром
                   </Link>
