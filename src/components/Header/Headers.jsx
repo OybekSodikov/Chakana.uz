@@ -1,18 +1,26 @@
-import React from "react";
-import {
-  ControlOutlined,
-  HeartOutlined,
-  SearchOutlined,
-  ShoppingCartOutlined,
-  UserOutlined,
-} from "@ant-design/icons";
-import Login from "../Login/Login";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
+import axios from "axios";
+
 function Headers() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [categories, setCategories] = useState([]);
+
+  useEffect(() => {
+    axios
+      .get("https://api.chakana.uz/v1/product/header-category")
+      .then((res) => {
+        setCategories(res.data.data || []);
+      })
+      .catch((err) => {
+        console.error("Kategoriya olishda xatolik:", err);
+      });
+  }, []);
+
   return (
-    <div className="bg-white flex mx-auto px-10 py-6 container gap-6">
-      <div>
-        <Link to={"/"}>
+    <header className="bg-white shadow-md">
+      <div className="container mx-auto flex justify-between items-center px-4 py-3">
+        <Link to="/">
           <svg
             class="logo"
             width="245"
@@ -73,52 +81,44 @@ function Headers() {
             </defs>
           </svg>
         </Link>
-      </div>
-      <div className="flex items-center gap-6">
-        <button className=" rounded-xl border bg-red-600 border-red-500  text-white p-3 w-44 cursor-pointer">
-           <Login Text="Проверить скоринг" />
+
+        <nav className="hidden md:flex gap-6 font-semibold">
+          {categories.map((item) => (
+            <Link
+              key={item.id}
+              to={`/catalog/${item.slug || ""}`}
+              className="hover:text-red-500 transition"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        <button
+          className="md:hidden text-2xl"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          ☰
         </button>
       </div>
-      <div className="w-1/3 border border-red-400 px-4 rounded-xl flex gap-3 items-center">
-        <SearchOutlined />
-        <input
-          className="w-full py-2 focus:outline-none"
-          type="text"
-          placeholder="Искать на Chakana"
-        />
-      </div>
-      <div className="flex gap-14 items-center">
-        <div className=" flex gap-2  items-center text-xl">
-          <p></p>
-          <div className="flex flex-col items-center">
-            <div>
-              
-              <Login Text="Войти" Icon={<UserOutlined/>} />
-            </div>
-          </div>
-        </div>
-        <div className="cursor-pointer text-xl  flex gap-2  items-center">
-          <div>
-            <ControlOutlined />
-          </div>
-          <p>Сравнить</p>
-        </div>
 
-        <div className="cursor-pointer text-xl  flex gap-2  items-center">
-          <div>
-            <HeartOutlined />
-          </div>
-          <p>Избранное</p>
+      {isOpen && (
+        <div className="md:hidden bg-white shadow-md">
+          <nav className="flex flex-col gap-4 p-4 font-semibold">
+            {categories.map((item) => (
+              <Link
+                key={item.id}
+                to={`/catalog/${item.slug || ""}`}
+                onClick={() => setIsOpen(false)}
+                className="hover:text-red-500 transition"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </nav>
         </div>
-
-        <div className=" flex gap-2 text-xl items-center cursor-pointer">
-          <div className="relative ">
-            <ShoppingCartOutlined />
-          </div>
-          <p>Корзина</p>
-        </div>
-      </div>
-    </div>
+      )}
+    </header>
   );
 }
 

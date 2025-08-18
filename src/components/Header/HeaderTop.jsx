@@ -31,7 +31,7 @@ function HeaderTop() {
   };
 
   return (
-    <div className="w-full py-2 bg-white ">
+    <div className="w-full py-2 bg-white hidden md:block ">
       <div className="container text-black mx-auto px-10 flex justify-between">
         <div className="flex items-center gap-10">
           <div>

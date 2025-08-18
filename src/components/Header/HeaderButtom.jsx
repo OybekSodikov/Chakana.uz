@@ -9,7 +9,6 @@ function HeaderButtom() {
     axios
       .get("https://api.chakana.uz/v1/product/header-category")
       .then((res) => {
-        console.log(res.data.data);
         setCategories(res.data.data || []);
       })
       .catch((err) => {
@@ -18,13 +17,13 @@ function HeaderButtom() {
   }, []);
 
   return (
-    <div className="flex  container mx-auto px-10">
-      <div className="flex justify-between container mx-auto mb-5 font-semibold">
+    <div className="w-full bg-white hidden md:block">
+      <div className="flex flex-wrap gap-4 justify-center md:justify-between container mx-auto px-4 md:px-10 mb-5 font-semibold">
         {categories.map((item) => (
           <Link
             key={item.id}
             to={`/catalog/${item.slug || ""}`}
-            className="hover:text-red-500 transition text-xl"
+            className="hover:text-red-500 transition text-base md:text-xl"
           >
             {item.name}
           </Link>
