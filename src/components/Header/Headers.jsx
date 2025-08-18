@@ -105,16 +105,28 @@ function Headers() {
       {isOpen && (
         <div className="md:hidden bg-white shadow-md">
           <nav className="flex flex-col gap-4 p-4 font-semibold">
-            {categories.map((item) => (
-              <Link
-                key={item.id}
-                to={`/catalog/${item.slug || ""}`}
-                onClick={() => setIsOpen(false)}
-                className="hover:text-red-500 transition"
-              >
-                {item.name}
-              </Link>
-            ))}
+            {categories.map(
+              (item) => (
+                (
+                  <Link
+                    key={item.id}
+                    to={`/catalog/${item.slug || ""}`}
+                    onClick={() => setIsOpen(false)}
+                    className="hover:text-red-500 transition"
+                  >
+                    {item.name}
+                  </Link>
+                ),
+                (
+                  <Link
+                    to="/part"
+                    className="hover:text-red-500 hidden xl:block "
+                  >
+                    Стать партнёром
+                  </Link>
+                )
+              )
+            )}
           </nav>
         </div>
       )}
