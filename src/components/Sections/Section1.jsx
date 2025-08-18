@@ -19,7 +19,7 @@ function Section1() {
 
   return (
     <div className="container mx-auto w-full px-[6%]">
-      <div className="grid gap-10 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-10">
+      <div className="grid gap-10 sm:grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mb-10">
         {data.map((item, i) => (
           <div
             key={i}
@@ -53,7 +53,7 @@ function Section1() {
           marginRight: "auto",
           paddingBottom: "30px",
         }}
-        className="text-3xl sm:text-4xl md:text-5xl"
+        className="text-3xl sm:text-4xl sm:text-5xl"
       >
         Стать партнёром
       </h2>

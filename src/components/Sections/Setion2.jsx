@@ -36,20 +36,20 @@ function Section2() {
   ];
 
   return (
-    <div className="bg-[#E31E24] container mx-auto p-6 lg:p-[5%] my-[4%] flex flex-col lg:flex-row gap-8">
-      <div className="text-white lg:w-1/2 py-[15%] px-[2%] ">
-        <h2 className="text-3xl lg:text-[40px] font-bold mb-2">Как стать партнёром?</h2>
-        <p className="text-[16px] lg:text-[22px] leading-relaxed">
+    <div className="bg-[#E31E24] container mx-auto p-6 sm:p-[5%] my-[4%] flex flex-col sm:flex-row gap-8">
+      <div className="text-white sm:w-1/2 py-[15%] px-[2%] ">
+        <h2 className="text-3xl sm:text-[40px] font-bold mb-2">Как стать партнёром?</h2>
+        <p className="text-[16px] sm:text-[22px] leading-relaxed">
           Маркетплейс Chakana.uz работает с юридическими лицами и индивидуальными предпринимателями,
           зарегистрированными в Республике Узбекистан. Чтобы подключиться к Маркетплейс, выполните следующие действия:
         </p>
       </div>
 
-      <div className="lg:w-1/2 space-y-6">
+      <div className="sm:w-1/2 space-y-6">
         {steps.map((step, i) => (
           <div key={i} className="flex gap-4 items-start">
             <div className="flex flex-col items-center">
-              <div className="bg-white rounded-full w-14 h-14 flex items-center justify-center font-bold text-lg">
+              <div className="bg-white rounded-full w-14 h-14 flex items-center justify-center font-bold text-sm">
                 {step.num}
               </div>
               {step.tayoqcha && <img  src={step.tayoqcha} alt="" />}
@@ -57,7 +57,7 @@ function Section2() {
             <div className="text-white">
               <p>{step.text}</p>
               {step.file && (
-                <button className="text-[14px] lg:text-[16px] p-2 rounded-xl border mt-2 hover:bg-white hover:text-[#E31E24] transition">
+                <button className="text-[14px] sm:text-[16px] p-2 rounded-xl border mt-2 hover:bg-white hover:text-[#E31E24] transition">
                   Загрузить файл
                 </button>
               )}

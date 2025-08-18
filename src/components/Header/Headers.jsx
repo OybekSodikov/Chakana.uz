@@ -29,7 +29,6 @@ function Headers() {
 
   return (
     <div className="bg-white flex justify-between items-center px-6 py-4 container mx-auto">
-      {/* Logo */}
       <div>
         <Link to={"/"}>
           <svg
@@ -94,7 +93,7 @@ function Headers() {
         </Link>
       </div>
 
-      <div className="hidden md:flex items-center gap-6">
+      <div className="hidden sm:flex items-center gap-6">
         <button className="rounded-xl border bg-red-600 border-red-500 text-white p-3 w-44 cursor-pointer">
           <Login Text="Проверить скоринг" />
         </button>
@@ -128,7 +127,7 @@ function Headers() {
         </div>
       </div>
 
-      <div className="md:hidden">
+      <div className="sm:hidden">
         <button onClick={() => setIsOpen(!isOpen)}>
           {isOpen ? (
             <CloseOutlined className="text-2xl" />
@@ -139,8 +138,15 @@ function Headers() {
       </div>
 
       {isOpen && (
-        <div className="md:hidden bg-white shadow-md">
-          <nav className="flex flex-col gap-4 p-4 font-semibold">
+        <div className="fixed inset-0 bg-opacity-50 flex justify-center items-center z-50">
+          <div className="bg-white w-80 p-6 rounded-2xl flex flex-col gap-4 relative">
+            <button
+              className="absolute top-4 right-4 text-2xl"
+              onClick={() => setIsOpen(false)}
+            >
+              <CloseOutlined />
+            </button>
+
             {categories.map((item) => (
               <Link
                 key={item.id}
@@ -155,11 +161,11 @@ function Headers() {
             <Link
               to="/part"
               onClick={() => setIsOpen(false)}
-              className="hover:text-red-500 block md:hidden"
+              className="hover:text-red-500 block sm:hidden"
             >
               Стать партнёром
             </Link>
-          </nav>
+          </div>
         </div>
       )}
     </div>

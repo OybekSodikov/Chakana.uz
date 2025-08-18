@@ -17,13 +17,13 @@ function HeaderButtom() {
   }, []);
 
   return (
-    <div className="w-full bg-white hidden md:block">
-      <div className="flex flex-wrap gap-4 justify-center md:justify-between container mx-auto px-4 md:px-10 mb-5 font-semibold">
+    <div className="w-full bg-white hidden sm:block">
+      <div className="flex flex-wrap gap-4 justify-center sm:justify-between container mx-auto px-4 sm:px-10 mb-5 font-semibold">
         {categories.map((item) => (
           <Link
             key={item.id}
             to={`/catalog/${item.slug || ""}`}
-            className="hover:text-red-500 transition text-base md:text-xl"
+            className="hover:text-red-500 transition text-base sm:text-xl"
           >
             {item.name}
           </Link>
