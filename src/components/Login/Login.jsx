@@ -1,18 +1,31 @@
 import { Button, Modal, message } from "antd";
 import { useForm } from "react-hook-form";
 import React, { useState } from "react";
+import InputMask from "react-input-mask";
 
-function Login({ Text,Icon }) {
+function Login({ Text, Icon }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [step, setStep] = useState("login");
+  const [phone, setPhone] = useState("+998");
 
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
+    setValue,
   } = useForm();
+
+  const handlePhoneChange = (e, fieldName) => {
+    let val = e.target.value.replace(/[^\d+]/g, "");
+    if (!val.startsWith("+998")) {
+      val = "+998" + val.replace(/^(\+998)?/, "");
+    }
+    if (val.length > 13) val = val.slice(0, 13);
+    setPhone(val);
+    setValue(fieldName, val, { shouldValidate: true });
+  };
 
   const onLogin = (data) => {
     setLoading(true);
@@ -50,14 +63,15 @@ function Login({ Text,Icon }) {
         }}
       >
         {Icon}
-       <p>{Text}</p>
+        <p>{Text}</p>
       </div>
-
+    
       <Modal
         open={isModalOpen}
         onCancel={() => {
           setIsModalOpen(false);
           reset();
+          setPhone("+998"); 
           setStep("login");
         }}
         footer={null}
@@ -70,12 +84,20 @@ function Login({ Text,Icon }) {
 
             <div className="flex flex-col gap-2 mb-3">
               <label>Ваш номер телефона</label>
-              <input
-                className="p-2 border rounded-lg border-red-400"
-                {...register("numberPhone", { required: true })}
-                type="tel"
-                placeholder="(90) 123 45 67"
-              />
+              <InputMask
+                mask="+998 (99) 999-99-99"
+                value={phone}
+                onChange={(e) => handlePhoneChange(e, "numberPhone")}
+              >
+                {(inputProps) => (
+                  <input
+                    {...inputProps}
+                    type="tel"
+                    className="p-2 border rounded-lg border-red-400"
+                    placeholder="+998 (__) ___-__-__"
+                  />
+                )}
+              </InputMask>
               {errors.numberPhone && (
                 <p className="text-red-500">
                   необходимо заполнить поле номер телефона
@@ -121,6 +143,7 @@ function Login({ Text,Icon }) {
               }}
               onClick={() => {
                 reset();
+                setPhone("+998");
                 setStep("register");
               }}
             >
@@ -147,12 +170,20 @@ function Login({ Text,Icon }) {
 
             <div className="flex flex-col gap-2 mb-3">
               <label>Ваш номер телефона</label>
-              <input
-                className="p-2 border rounded-lg border-red-400"
-                {...register("numberPhone", { required: true })}
-                type="tel"
-                placeholder="(90) 123 45 67"
-              />
+              <InputMask
+                mask="+998 (99) 999-99-99"
+                value={phone}
+                onChange={(e) => handlePhoneChange(e, "numberPhone")}
+              >
+                {(inputProps) => (
+                  <input
+                    {...inputProps}
+                    type="tel"
+                    className="p-2 border rounded-lg border-red-400"
+                    placeholder="+998 (__) ___-__-__"
+                  />
+                )}
+              </InputMask>
               {errors.numberPhone && (
                 <p className="text-red-500">
                   необходимо заполнить поле номер телефона
@@ -198,6 +229,7 @@ function Login({ Text,Icon }) {
               }}
               onClick={() => {
                 reset();
+                setPhone("+998"); 
                 setStep("login");
               }}
             >

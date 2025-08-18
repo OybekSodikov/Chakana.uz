@@ -15,8 +15,10 @@ function Section4() {
   ];
 
   return (
-    <div className="container mx-auto px-[100px] pb-[70px] text-center">
-      <h2 className="text-4xl font-semibold mb-10">Наши партнёры</h2>
+    <div className="container mx-auto w-full my-[4%]">
+      <h2 className="text-4xl font-semibold mb-15 text-center  ">
+        Наши партнёры
+      </h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-10 justify-items-center">
         {partners.map((logo, index) => (
           <div
